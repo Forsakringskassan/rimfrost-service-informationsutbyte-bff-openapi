@@ -1,0 +1,267 @@
+openapi: 3.1.0
+info:
+  title: Informationsutbyte BFF API
+  version: 1.0.0
+  description: Informationsutbyte BFF — API mellan rimfrost-service-informationsutbyte-fe och rimfrost-service-informationsutbyte-bff
+
+security:
+  - bearerAuth: []
+
+paths:
+  /individ/inkomster:
+    post:
+      tags: [InformationsutbyteBffController]
+      operationId: getInkomster
+      summary: Hämta inkomster för en individ
+      description: >
+        Hämtar inkomster för individen med angiven identifierare.
+        BFF:en söker upp individens id via informationsutbyte-tjänsten och returnerar inkomsterna.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostInkomsterRequest"
+      responses:
+        "200":
+          description: Inkomster hämtade OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetInkomsterResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /individ/inkomster/{inkomstId}:
+    patch:
+      tags: [InformationsutbyteBffController]
+      operationId: patchInkomst
+      summary: Uppdatera en inkomstuppgift
+      parameters:
+        - $ref: "#/components/parameters/InkomstId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchInkomstRequest"
+      responses:
+        "204":
+          description: Inkomst uppdaterad OK
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Token från portalen, skickas vidare som Authorization-header
+
+  parameters:
+    InkomstId:
+      name: inkomstId
+      in: path
+      required: true
+      description: ID för inkomsten som ska uppdateras
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    Error:
+      description: Fel från BFF:en eller från informationsutbyte-tjänsten bakom den
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+    Idtyp:
+      type: object
+      properties:
+        id_typ:
+          type: string
+          description: Typ av individidentifierare (t.ex. personnummer)
+          example: PERSONNUMMER
+        id_varde:
+          type: string
+          description: Identifierarens värde (t.ex. personnumrets värde)
+          example: "19850101-1234"
+      required:
+        - id_typ
+        - id_varde
+
+    PostInkomsterRequest:
+      type: object
+      properties:
+        individ:
+          $ref: "#/components/schemas/Idtyp"
+      required:
+        - individ
+
+    PatchInkomstRequest:
+      type: object
+      properties:
+        individ:
+          $ref: "#/components/schemas/Idtyp"
+        inkomst:
+          $ref: "#/components/schemas/Inkomst"
+      required:
+        - individ
+        - inkomst
+
+    GetInkomsterResponse:
+      type: object
+      properties:
+        inkomster:
+          type: array
+          description: Individens inkomster
+          items:
+            $ref: "#/components/schemas/Inkomst"
+      required:
+        - inkomster
+
+    Inkomst:
+      description: En inkomst. Fältet typ avgör vilken subtyp inkomsten är.
+      oneOf:
+        - $ref: "#/components/schemas/InkomstAvTjanst"
+        - $ref: "#/components/schemas/InkomstAvKapital"
+        - $ref: "#/components/schemas/InkomstAvNaringsverksamhet"
+      discriminator:
+        propertyName: typ
+        mapping:
+          TJANST: "#/components/schemas/InkomstAvTjanst"
+          KAPITAL: "#/components/schemas/InkomstAvKapital"
+          NARINGSVERKSAMHET: "#/components/schemas/InkomstAvNaringsverksamhet"
+
+    InkomstBase:
+      type: object
+      required:
+        - typ
+        - id
+        - version
+        - belopp
+        - datum
+        - from
+      properties:
+        typ:
+          $ref: "#/components/schemas/Inkomsttyp"
+        id:
+          type: string
+          format: uuid
+          description: Unikt id för inkomsten
+        version:
+          type: integer
+          format: int32
+          description: Inkomstens version
+        belopp:
+          type: number
+          format: double
+          description: Inkomstens belopp
+        datum:
+          type: string
+          format: date
+          description: Datum för inkomsten
+        from:
+          type: string
+          format: date
+          description: Från och med
+        tom:
+          type: [string, "null"]
+          format: date
+          description: Till och med. Saknas om perioden är tillsvidare
+        beskrivning:
+          type: [string, "null"]
+          description: Beskrivning av inkomsten
+
+    InkomstAvTjanst:
+      description: Inkomst av tjänst
+      allOf:
+        - $ref: "#/components/schemas/InkomstBase"
+        - type: object
+          required:
+            - periodiseringar
+          properties:
+            periodiseringar:
+              type: array
+              description: Inkomstens fördelning över perioder
+              items:
+                $ref: "#/components/schemas/Periodisering"
+
+    InkomstAvKapital:
+      description: Inkomst av kapital
+      allOf:
+        - $ref: "#/components/schemas/InkomstBase"
+
+    InkomstAvNaringsverksamhet:
+      description: Inkomst av näringsverksamhet
+      allOf:
+        - $ref: "#/components/schemas/InkomstBase"
+
+    Periodisering:
+      type: object
+      required:
+        - id
+        - version
+        - from
+        - tom
+        - summa_for_period
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unikt id för periodiseringen
+        version:
+          type: integer
+          format: int32
+          description: Periodiseringens version
+        from:
+          type: string
+          format: date
+          description: Från och med
+        tom:
+          type: string
+          format: date
+          description: Till och med
+        summa_for_period:
+          type: number
+          format: double
+          description: Summa för perioden
+
+    Inkomsttyp:
+      type: string
+      enum: [TJANST, KAPITAL, NARINGSVERKSAMHET]
+      description: Typ av inkomst
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
