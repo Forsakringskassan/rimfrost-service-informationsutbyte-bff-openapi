@@ -1,0 +1,19 @@
+# rimfrost-service-informationsutbyte-bff-openapi changelog
+
+Changelog of rimfrost-service-informationsutbyte-bff-openapi.
+
+## 0.0.1 (2026-12-08)
+
+### Bug Fixes
+
+-  lägg till informationsutbyteshändelse-fält i PatchInkomstRequest ([e82e1](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/e82e1694e64a3d0) Ulf Slunga)  
+-  initial OpenAPI spec för informationsutbyte BFF (FKPOC-1528) ([1b4f7](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/1b4f7010b643177) Ulf Slunga)  
+
+### Other changes
+
+**Initial commit**
+
+
+[08795](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/08795802b062935) NilsElveros *2026-12-03 12:29:09*
+
+
