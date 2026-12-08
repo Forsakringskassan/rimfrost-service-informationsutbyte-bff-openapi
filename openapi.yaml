@@ -80,7 +80,7 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      description: Token från portalen, skickas vidare som Authorization-header
+      description: Bearer-token i formatet `Bearer <typId>:<varde>`
 
   parameters:
     InkomstId:
