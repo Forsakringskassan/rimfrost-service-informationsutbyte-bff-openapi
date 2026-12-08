@@ -131,9 +131,23 @@ components:
           $ref: "#/components/schemas/Idtyp"
         inkomst:
           $ref: "#/components/schemas/Inkomst"
+        uppgiftslamnandeTypId:
+          type: string
+          format: uuid
+          description: Id för typ av uppgiftslämnande, används vid registrering av informationsutbyteshändelsen
+        kanaltypId:
+          type: string
+          format: uuid
+          description: Id för kanaltyp, används vid registrering av informationsutbyteshändelsen
+        orsak:
+          type: string
+          description: Orsak till informationsutbytet, används vid registrering av informationsutbyteshändelsen
       required:
         - individ
         - inkomst
+        - uppgiftslamnandeTypId
+        - kanaltypId
+        - orsak
 
     GetInkomsterResponse:
       type: object
