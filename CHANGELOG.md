@@ -1,3 +1,9 @@
+## 0.0.2 (2026-12-08)
+
+### Bug Fixes
+
+-  dokumentera bearer-token-format i securityScheme ([a6d5f](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/a6d5f8fbf6994ce) Ulf Slunga)  
+
 # rimfrost-service-informationsutbyte-bff-openapi changelog
 
 Changelog of rimfrost-service-informationsutbyte-bff-openapi.
