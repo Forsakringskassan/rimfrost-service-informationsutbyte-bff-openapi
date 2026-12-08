@@ -104,17 +104,17 @@ components:
     Idtyp:
       type: object
       properties:
-        id_typ:
+        typId:
           type: string
           description: Typ av individidentifierare (t.ex. personnummer)
           example: PERSONNUMMER
-        id_varde:
+        varde:
           type: string
           description: Identifierarens värde (t.ex. personnumrets värde)
           example: "19850101-1234"
       required:
-        - id_typ
-        - id_varde
+        - typId
+        - varde
 
     PostInkomsterRequest:
       type: object
