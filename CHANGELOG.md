@@ -1,3 +1,9 @@
+## 0.0.3 (2026-12-08)
+
+### Bug Fixes
+
+-  align Idtyp field names with ecosystem standard (typId/varde) ([fea7b](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/fea7bf0de7814a9) Ulf Slunga)  
+
 ## 0.0.2 (2026-12-08)
 
 ### Bug Fixes
