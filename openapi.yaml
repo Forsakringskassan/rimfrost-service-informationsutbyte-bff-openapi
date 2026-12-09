@@ -335,18 +335,6 @@ components:
 
     NyInkomst:
       description: En ny inkomst utan id och version (tilldelas av backend). Fältet typ avgör vilken subtyp inkomsten är.
-      oneOf:
-        - $ref: "#/components/schemas/NyInkomstAvTjanst"
-        - $ref: "#/components/schemas/NyInkomstAvKapital"
-        - $ref: "#/components/schemas/NyInkomstAvNaringsverksamhet"
-      discriminator:
-        propertyName: typ
-        mapping:
-          TJANST: "#/components/schemas/NyInkomstAvTjanst"
-          KAPITAL: "#/components/schemas/NyInkomstAvKapital"
-          NARINGSVERKSAMHET: "#/components/schemas/NyInkomstAvNaringsverksamhet"
-
-    NyInkomstBase:
       type: object
       required:
         - typ
@@ -375,11 +363,17 @@ components:
         beskrivning:
           type: [string, "null"]
           description: Beskrivning av inkomsten
+      discriminator:
+        propertyName: typ
+        mapping:
+          TJANST: "#/components/schemas/NyInkomstAvTjanst"
+          KAPITAL: "#/components/schemas/NyInkomstAvKapital"
+          NARINGSVERKSAMHET: "#/components/schemas/NyInkomstAvNaringsverksamhet"
 
     NyInkomstAvTjanst:
       description: Ny inkomst av tjänst
       allOf:
-        - $ref: "#/components/schemas/NyInkomstBase"
+        - $ref: "#/components/schemas/NyInkomst"
         - type: object
           required:
             - periodiseringar
@@ -393,12 +387,12 @@ components:
     NyInkomstAvKapital:
       description: Ny inkomst av kapital
       allOf:
-        - $ref: "#/components/schemas/NyInkomstBase"
+        - $ref: "#/components/schemas/NyInkomst"
 
     NyInkomstAvNaringsverksamhet:
       description: Ny inkomst av näringsverksamhet
       allOf:
-        - $ref: "#/components/schemas/NyInkomstBase"
+        - $ref: "#/components/schemas/NyInkomst"
 
     ErrorResponse:
       type: object
