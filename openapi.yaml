@@ -162,18 +162,6 @@ components:
 
     Inkomst:
       description: En inkomst. Fältet typ avgör vilken subtyp inkomsten är.
-      oneOf:
-        - $ref: "#/components/schemas/InkomstAvTjanst"
-        - $ref: "#/components/schemas/InkomstAvKapital"
-        - $ref: "#/components/schemas/InkomstAvNaringsverksamhet"
-      discriminator:
-        propertyName: typ
-        mapping:
-          TJANST: "#/components/schemas/InkomstAvTjanst"
-          KAPITAL: "#/components/schemas/InkomstAvKapital"
-          NARINGSVERKSAMHET: "#/components/schemas/InkomstAvNaringsverksamhet"
-
-    InkomstBase:
       type: object
       required:
         - typ
@@ -212,11 +200,17 @@ components:
         beskrivning:
           type: [string, "null"]
           description: Beskrivning av inkomsten
+      discriminator:
+        propertyName: typ
+        mapping:
+          TJANST: "#/components/schemas/InkomstAvTjanst"
+          KAPITAL: "#/components/schemas/InkomstAvKapital"
+          NARINGSVERKSAMHET: "#/components/schemas/InkomstAvNaringsverksamhet"
 
     InkomstAvTjanst:
       description: Inkomst av tjänst
       allOf:
-        - $ref: "#/components/schemas/InkomstBase"
+        - $ref: "#/components/schemas/Inkomst"
         - type: object
           required:
             - periodiseringar
@@ -230,12 +224,12 @@ components:
     InkomstAvKapital:
       description: Inkomst av kapital
       allOf:
-        - $ref: "#/components/schemas/InkomstBase"
+        - $ref: "#/components/schemas/Inkomst"
 
     InkomstAvNaringsverksamhet:
       description: Inkomst av näringsverksamhet
       allOf:
-        - $ref: "#/components/schemas/InkomstBase"
+        - $ref: "#/components/schemas/Inkomst"
 
     Periodisering:
       type: object
@@ -244,7 +238,7 @@ components:
         - version
         - from
         - tom
-        - summa_for_period
+        - summaForPeriod
       properties:
         id:
           type: string
@@ -262,7 +256,7 @@ components:
           type: string
           format: date
           description: Till och med
-        summa_for_period:
+        summaForPeriod:
           type: number
           format: double
           description: Summa för perioden
