@@ -8,27 +8,55 @@ security:
   - bearerAuth: []
 
 paths:
-  /individ/inkomster:
+  /individ/sok:
     post:
       tags: [InformationsutbyteBffController]
-      operationId: getInkomster
-      summary: Hämta inkomster för en individ
+      operationId: sokIndivid
+      summary: Sök individ
       description: >
-        Hämtar inkomster för individen med angiven identifierare.
-        BFF:en söker upp individens id via informationsutbyte-tjänsten och returnerar inkomsterna.
+        Söker upp en individ utifrån en identifierare och returnerar individens data.
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PostInkomsterRequest"
+              $ref: "#/components/schemas/SokIndividRequest"
       responses:
         "200":
-          description: Inkomster hämtade OK
+          description: Individ hämtad OK
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/GetInkomsterResponse"
+                $ref: "#/components/schemas/SokIndividResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /individ/inkomster:
+    post:
+      tags: [InformationsutbyteBffController]
+      operationId: skapaInkomst
+      summary: Lägg till en ny inkomstuppgift för en individ
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SkapaInkomstRequest"
+      responses:
+        "201":
+          description: Inkomst skapad OK
         "400":
           $ref: "#/components/responses/Error"
         "401":
@@ -87,7 +115,7 @@ components:
       name: inkomstId
       in: path
       required: true
-      description: ID för inkomsten som ska uppdateras
+      description: ID för inkomsten
       schema:
         type: string
         format: uuid
@@ -116,7 +144,7 @@ components:
         - typId
         - varde
 
-    PostInkomsterRequest:
+    SokIndividRequest:
       type: object
       properties:
         individ:
@@ -124,13 +152,11 @@ components:
       required:
         - individ
 
-    PatchInkomstRequest:
+    InkomstRequestBase:
       type: object
       properties:
         individ:
           $ref: "#/components/schemas/Idtyp"
-        inkomst:
-          $ref: "#/components/schemas/Inkomst"
         uppgiftslamnandeTypId:
           type: string
           format: uuid
@@ -144,12 +170,39 @@ components:
           description: Orsak till informationsutbytet, används vid registrering av informationsutbyteshändelsen
       required:
         - individ
-        - inkomst
         - uppgiftslamnandeTypId
         - kanaltypId
         - orsak
 
-    GetInkomsterResponse:
+    SkapaInkomstRequest:
+      allOf:
+        - $ref: "#/components/schemas/InkomstRequestBase"
+        - type: object
+          required:
+            - inkomst
+          properties:
+            inkomst:
+              $ref: "#/components/schemas/NyInkomst"
+
+    PatchInkomstRequest:
+      allOf:
+        - $ref: "#/components/schemas/InkomstRequestBase"
+        - type: object
+          required:
+            - inkomst
+          properties:
+            inkomst:
+              $ref: "#/components/schemas/Inkomst"
+
+    SokIndividResponse:
+      type: object
+      properties:
+        individ:
+          $ref: "#/components/schemas/IndividData"
+      required:
+        - individ
+
+    IndividData:
       type: object
       properties:
         inkomster:
@@ -261,10 +314,92 @@ components:
           format: double
           description: Summa för perioden
 
+    NyPeriodisering:
+      type: object
+      description: En ny periodisering utan id och version (tilldelas av backend)
+      required:
+        - from
+        - tom
+        - summaForPeriod
+      properties:
+        from:
+          type: string
+          format: date
+          description: Från och med
+        tom:
+          type: string
+          format: date
+          description: Till och med
+        summaForPeriod:
+          type: number
+          format: double
+          description: Summa för perioden
+
     Inkomsttyp:
       type: string
       enum: [TJANST, KAPITAL, NARINGSVERKSAMHET]
       description: Typ av inkomst
+
+    NyInkomst:
+      description: En ny inkomst utan id och version (tilldelas av backend). Fältet typ avgör vilken subtyp inkomsten är.
+      type: object
+      required:
+        - typ
+        - belopp
+        - datum
+        - from
+      properties:
+        typ:
+          $ref: "#/components/schemas/Inkomsttyp"
+        belopp:
+          type: number
+          format: double
+          description: Inkomstens belopp
+        datum:
+          type: string
+          format: date
+          description: Datum för inkomsten
+        from:
+          type: string
+          format: date
+          description: Från och med
+        tom:
+          type: [string, "null"]
+          format: date
+          description: Till och med. Saknas om perioden är tillsvidare
+        beskrivning:
+          type: [string, "null"]
+          description: Beskrivning av inkomsten
+      discriminator:
+        propertyName: typ
+        mapping:
+          TJANST: "#/components/schemas/NyInkomstAvTjanst"
+          KAPITAL: "#/components/schemas/NyInkomstAvKapital"
+          NARINGSVERKSAMHET: "#/components/schemas/NyInkomstAvNaringsverksamhet"
+
+    NyInkomstAvTjanst:
+      description: Ny inkomst av tjänst
+      allOf:
+        - $ref: "#/components/schemas/NyInkomst"
+        - type: object
+          required:
+            - periodiseringar
+          properties:
+            periodiseringar:
+              type: array
+              description: Inkomstens fördelning över perioder
+              items:
+                $ref: "#/components/schemas/NyPeriodisering"
+
+    NyInkomstAvKapital:
+      description: Ny inkomst av kapital
+      allOf:
+        - $ref: "#/components/schemas/NyInkomst"
+
+    NyInkomstAvNaringsverksamhet:
+      description: Ny inkomst av näringsverksamhet
+      allOf:
+        - $ref: "#/components/schemas/NyInkomst"
 
     ErrorResponse:
       type: object
