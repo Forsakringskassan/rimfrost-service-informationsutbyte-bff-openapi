@@ -8,27 +8,26 @@ security:
   - bearerAuth: []
 
 paths:
-  /individ/inkomster/sok:
+  /individ/sok:
     post:
       tags: [InformationsutbyteBffController]
-      operationId: sokInkomster
-      summary: Hämta inkomster för en individ
+      operationId: sokIndivid
+      summary: Sök individ
       description: >
-        Hämtar inkomster för individen med angiven identifierare.
-        BFF:en söker upp individens id via informationsutbyte-tjänsten och returnerar inkomsterna.
+        Söker upp en individ utifrån en identifierare och returnerar individens data.
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SokInkomsterRequest"
+              $ref: "#/components/schemas/SokIndividRequest"
       responses:
         "200":
-          description: Inkomster hämtade OK
+          description: Individ hämtad OK
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/GetInkomsterResponse"
+                $ref: "#/components/schemas/SokIndividResponse"
         "400":
           $ref: "#/components/responses/Error"
         "401":
@@ -44,10 +43,10 @@ paths:
         "503":
           $ref: "#/components/responses/Error"
 
-  /individ/inkomster/ny:
+  /individ/inkomster:
     post:
       tags: [InformationsutbyteBffController]
-      operationId: nyInkomst
+      operationId: skapaInkomst
       summary: Lägg till en ny inkomstuppgift för en individ
       requestBody:
         required: true
@@ -116,7 +115,7 @@ components:
       name: inkomstId
       in: path
       required: true
-      description: ID för inkomsten som ska uppdateras
+      description: ID för inkomsten
       schema:
         type: string
         format: uuid
@@ -145,7 +144,7 @@ components:
         - typId
         - varde
 
-    SokInkomsterRequest:
+    SokIndividRequest:
       type: object
       properties:
         individ:
@@ -195,7 +194,15 @@ components:
             inkomst:
               $ref: "#/components/schemas/Inkomst"
 
-    GetInkomsterResponse:
+    SokIndividResponse:
+      type: object
+      properties:
+        individ:
+          $ref: "#/components/schemas/IndividData"
+      required:
+        - individ
+
+    IndividData:
       type: object
       properties:
         inkomster:
