@@ -1,3 +1,12 @@
+## 0.0.4 (2026-12-09)
+
+### Bug Fixes
+
+-  Rename schemas generically, add IndividData wrapper, restructure paths ([42501](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/42501df957fe382) Ulf Slunga)  
+-  förenkla NyInkomst-arv på samma sätt som Inkomst ([e6f71](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/e6f71dde816c47b) Ulf Slunga)  
+-  byt /inkomster till /inkomster/sok och lägg till create-endpoint med NyInkomst-scheman ([91368](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/91368a09b9fe22f) Ulf Slunga)  
+-  förenkla Inkomst-arv och rätta summaForPeriod till camelCase ([ed5dd](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/ed5ddf373e6d365) Ulf Slunga)  
+
 ## 0.0.3 (2026-12-08)
 
 ### Bug Fixes
