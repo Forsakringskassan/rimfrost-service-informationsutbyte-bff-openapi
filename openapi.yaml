@@ -57,6 +57,10 @@ paths:
       responses:
         "201":
           description: Inkomst skapad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Inkomst"
         "400":
           $ref: "#/components/responses/Error"
         "401":
@@ -86,8 +90,12 @@ paths:
             schema:
               $ref: "#/components/schemas/PatchInkomstRequest"
       responses:
-        "204":
+        "200":
           description: Inkomst uppdaterad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Inkomst"
         "400":
           $ref: "#/components/responses/Error"
         "401":
@@ -192,7 +200,7 @@ components:
             - inkomst
           properties:
             inkomst:
-              $ref: "#/components/schemas/Inkomst"
+              $ref: "#/components/schemas/PatchInkomst"
 
     SokIndividResponse:
       type: object
@@ -247,11 +255,11 @@ components:
           format: date
           description: Från och med
         tom:
-          type: [string, "null"]
+          type: string
           format: date
           description: Till och med. Saknas om perioden är tillsvidare
         beskrivning:
-          type: [string, "null"]
+          type: string
           description: Beskrivning av inkomsten
       discriminator:
         propertyName: typ
@@ -364,11 +372,11 @@ components:
           format: date
           description: Från och med
         tom:
-          type: [string, "null"]
+          type: string
           format: date
           description: Till och med. Saknas om perioden är tillsvidare
         beskrivning:
-          type: [string, "null"]
+          type: string
           description: Beskrivning av inkomsten
       discriminator:
         propertyName: typ
@@ -400,6 +408,67 @@ components:
       description: Ny inkomst av näringsverksamhet
       allOf:
         - $ref: "#/components/schemas/NyInkomst"
+
+    PatchInkomst:
+      description: En inkomst för uppdatering. id anges som path-parameter och version hanteras av backend. Fältet typ avgör vilken subtyp inkomsten är.
+      type: object
+      required:
+        - typ
+        - belopp
+        - datum
+        - from
+      properties:
+        typ:
+          $ref: "#/components/schemas/Inkomsttyp"
+        belopp:
+          type: number
+          format: double
+          description: Inkomstens belopp
+        datum:
+          type: string
+          format: date
+          description: Datum för inkomsten
+        from:
+          type: string
+          format: date
+          description: Från och med
+        tom:
+          type: string
+          format: date
+          description: Till och med. Saknas om perioden är tillsvidare
+        beskrivning:
+          type: string
+          description: Beskrivning av inkomsten
+      discriminator:
+        propertyName: typ
+        mapping:
+          TJANST: "#/components/schemas/PatchInkomstAvTjanst"
+          KAPITAL: "#/components/schemas/PatchInkomstAvKapital"
+          NARINGSVERKSAMHET: "#/components/schemas/PatchInkomstAvNaringsverksamhet"
+
+    PatchInkomstAvTjanst:
+      description: Uppdatering av inkomst av tjänst
+      allOf:
+        - $ref: "#/components/schemas/PatchInkomst"
+        - type: object
+          required:
+            - periodiseringar
+          properties:
+            periodiseringar:
+              type: array
+              description: Inkomstens fördelning över perioder
+              items:
+                $ref: "#/components/schemas/Periodisering"
+
+    PatchInkomstAvKapital:
+      description: Uppdatering av inkomst av kapital
+      allOf:
+        - $ref: "#/components/schemas/PatchInkomst"
+
+    PatchInkomstAvNaringsverksamhet:
+      description: Uppdatering av inkomst av näringsverksamhet
+      allOf:
+        - $ref: "#/components/schemas/PatchInkomst"
 
     ErrorResponse:
       type: object
