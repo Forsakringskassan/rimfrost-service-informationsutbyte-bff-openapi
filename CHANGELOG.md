@@ -1,3 +1,14 @@
+## 0.1.0 (2026-12-10)
+
+### Features
+
+-  Add dedicated periodisering endpoints with request schemas ([b1bcb](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/b1bcbaa4f56968c) Ulf Slunga)  
+-  Fix discriminator serialization to use enum value not class name ([185bf](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/185bf2e40b57dbb) Ulf Slunga)  
+
+### Bug Fixes
+
+-  Align PATCH/POST responses and schema with backend contract ([a6406](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/a6406fca64626dd) Ulf Slunga)  
+
 ## 0.0.4 (2026-12-09)
 
 ### Bug Fixes
