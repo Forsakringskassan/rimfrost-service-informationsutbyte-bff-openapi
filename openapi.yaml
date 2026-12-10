@@ -76,6 +76,77 @@ paths:
         "503":
           $ref: "#/components/responses/Error"
 
+  /individ/inkomster/{inkomstId}/periodiseringar:
+    post:
+      tags: [InformationsutbyteBffController]
+      operationId: skapaPeriodisering
+      summary: Lägg till en ny periodisering för en inkomst
+      parameters:
+        - $ref: "#/components/parameters/InkomstId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SkapaPeriodiseringRequest"
+      responses:
+        "201":
+          description: Periodisering skapad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Periodisering"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /individ/inkomster/{inkomstId}/periodiseringar/{periodiseringId}:
+    patch:
+      tags: [InformationsutbyteBffController]
+      operationId: patchPeriodisering
+      summary: Uppdatera en periodisering
+      parameters:
+        - $ref: "#/components/parameters/InkomstId"
+        - $ref: "#/components/parameters/PeriodiseringId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchPeriodiseringRequest"
+      responses:
+        "200":
+          description: Periodisering uppdaterad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Periodisering"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
   /individ/inkomster/{inkomstId}:
     patch:
       tags: [InformationsutbyteBffController]
@@ -124,6 +195,15 @@ components:
       in: path
       required: true
       description: ID för inkomsten
+      schema:
+        type: string
+        format: uuid
+
+    PeriodiseringId:
+      name: periodiseringId
+      in: path
+      required: true
+      description: ID för periodiseringen
       schema:
         type: string
         format: uuid
@@ -469,6 +549,47 @@ components:
       description: Uppdatering av inkomst av näringsverksamhet
       allOf:
         - $ref: "#/components/schemas/PatchInkomst"
+
+    SkapaPeriodiseringRequest:
+      allOf:
+        - $ref: "#/components/schemas/InkomstRequestBase"
+        - type: object
+          required:
+            - periodisering
+          properties:
+            periodisering:
+              $ref: "#/components/schemas/NyPeriodisering"
+
+    PatchPeriodiseringRequest:
+      allOf:
+        - $ref: "#/components/schemas/InkomstRequestBase"
+        - type: object
+          required:
+            - periodisering
+          properties:
+            periodisering:
+              $ref: "#/components/schemas/PatchPeriodisering"
+
+    PatchPeriodisering:
+      type: object
+      description: En periodisering för uppdatering. id anges som path-parameter.
+      required:
+        - from
+        - tom
+        - summaForPeriod
+      properties:
+        from:
+          type: string
+          format: date
+          description: Från och med
+        tom:
+          type: string
+          format: date
+          description: Till och med
+        summaForPeriod:
+          type: number
+          format: double
+          description: Summa för perioden
 
     ErrorResponse:
       type: object
