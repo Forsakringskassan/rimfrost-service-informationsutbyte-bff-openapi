@@ -1,3 +1,9 @@
+## 0.1.1 (2026-12-14)
+
+### Bug Fixes
+
+-  Use individId path parameter and split individ lookup from data fetch ([0f480](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/0f480b0e2bebb7c) Ulf Slunga)  
+
 ## 0.1.0 (2026-12-10)
 
 ### Features
