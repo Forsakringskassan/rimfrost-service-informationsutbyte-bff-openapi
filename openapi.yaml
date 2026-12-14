@@ -14,16 +14,16 @@ paths:
       operationId: sokIndivid
       summary: Sök individ
       description: >
-        Söker upp en individ utifrån en identifierare och returnerar individens data.
+        Söker upp en individ utifrån en identifierare och returnerar individens id.
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SokIndividRequest"
+              $ref: "#/components/schemas/Idtyp"
       responses:
         "200":
-          description: Individ hämtad OK
+          description: Individ hittad OK
           content:
             application/json:
               schema:
@@ -43,7 +43,40 @@ paths:
         "503":
           $ref: "#/components/responses/Error"
 
-  /individ/inkomster:
+  /individ/{individId}:
+    parameters:
+      - $ref: "#/components/parameters/IndividId"
+    get:
+      tags: [InformationsutbyteBffController]
+      operationId: getIndivid
+      summary: Hämta individ
+      description: >
+        Hämtar individdata inklusive inkomster för den individ som är knuten till individId.
+      responses:
+        "200":
+          description: Individ hämtad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IndividData"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /individ/{individId}/inkomster:
+    parameters:
+      - $ref: "#/components/parameters/IndividId"
     post:
       tags: [InformationsutbyteBffController]
       operationId: skapaInkomst
@@ -76,84 +109,14 @@ paths:
         "503":
           $ref: "#/components/responses/Error"
 
-  /individ/inkomster/{inkomstId}/periodiseringar:
-    post:
-      tags: [InformationsutbyteBffController]
-      operationId: skapaPeriodisering
-      summary: Lägg till en ny periodisering för en inkomst
-      parameters:
-        - $ref: "#/components/parameters/InkomstId"
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/SkapaPeriodiseringRequest"
-      responses:
-        "201":
-          description: Periodisering skapad OK
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Periodisering"
-        "400":
-          $ref: "#/components/responses/Error"
-        "401":
-          $ref: "#/components/responses/Error"
-        "403":
-          $ref: "#/components/responses/Error"
-        "404":
-          $ref: "#/components/responses/Error"
-        "500":
-          $ref: "#/components/responses/Error"
-        "502":
-          $ref: "#/components/responses/Error"
-        "503":
-          $ref: "#/components/responses/Error"
-
-  /individ/inkomster/{inkomstId}/periodiseringar/{periodiseringId}:
-    patch:
-      tags: [InformationsutbyteBffController]
-      operationId: patchPeriodisering
-      summary: Uppdatera en periodisering
-      parameters:
-        - $ref: "#/components/parameters/InkomstId"
-        - $ref: "#/components/parameters/PeriodiseringId"
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/PatchPeriodiseringRequest"
-      responses:
-        "200":
-          description: Periodisering uppdaterad OK
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Periodisering"
-        "400":
-          $ref: "#/components/responses/Error"
-        "401":
-          $ref: "#/components/responses/Error"
-        "403":
-          $ref: "#/components/responses/Error"
-        "404":
-          $ref: "#/components/responses/Error"
-        "500":
-          $ref: "#/components/responses/Error"
-        "502":
-          $ref: "#/components/responses/Error"
-        "503":
-          $ref: "#/components/responses/Error"
-
-  /individ/inkomster/{inkomstId}:
+  /individ/{individId}/inkomster/{inkomstId}:
+    parameters:
+      - $ref: "#/components/parameters/IndividId"
+      - $ref: "#/components/parameters/InkomstId"
     patch:
       tags: [InformationsutbyteBffController]
       operationId: patchInkomst
       summary: Uppdatera en inkomstuppgift
-      parameters:
-        - $ref: "#/components/parameters/InkomstId"
       requestBody:
         required: true
         content:
@@ -182,6 +145,79 @@ paths:
         "503":
           $ref: "#/components/responses/Error"
 
+  /individ/{individId}/inkomster/{inkomstId}/periodiseringar:
+    parameters:
+      - $ref: "#/components/parameters/IndividId"
+      - $ref: "#/components/parameters/InkomstId"
+    post:
+      tags: [InformationsutbyteBffController]
+      operationId: skapaPeriodisering
+      summary: Lägg till en ny periodisering för en inkomst
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SkapaPeriodiseringRequest"
+      responses:
+        "201":
+          description: Periodisering skapad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Periodisering"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /individ/{individId}/inkomster/{inkomstId}/periodiseringar/{periodiseringId}:
+    parameters:
+      - $ref: "#/components/parameters/IndividId"
+      - $ref: "#/components/parameters/InkomstId"
+      - $ref: "#/components/parameters/PeriodiseringId"
+    patch:
+      tags: [InformationsutbyteBffController]
+      operationId: patchPeriodisering
+      summary: Uppdatera en periodisering
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchPeriodiseringRequest"
+      responses:
+        "200":
+          description: Periodisering uppdaterad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Periodisering"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
 components:
   securitySchemes:
     bearerAuth:
@@ -190,6 +226,15 @@ components:
       description: Bearer-token i formatet `Bearer <typId>:<varde>`
 
   parameters:
+    IndividId:
+      name: individId
+      in: path
+      required: true
+      description: ID för individen
+      schema:
+        type: string
+        format: uuid
+
     InkomstId:
       name: inkomstId
       in: path
@@ -232,19 +277,19 @@ components:
         - typId
         - varde
 
-    SokIndividRequest:
+    SokIndividResponse:
       type: object
       properties:
-        individ:
-          $ref: "#/components/schemas/Idtyp"
+        id:
+          type: string
+          format: uuid
+          description: Individens id
       required:
-        - individ
+        - id
 
     InkomstRequestBase:
       type: object
       properties:
-        individ:
-          $ref: "#/components/schemas/Idtyp"
         uppgiftslamnandeTypId:
           type: string
           format: uuid
@@ -257,7 +302,6 @@ components:
           type: string
           description: Orsak till informationsutbytet, används vid registrering av informationsutbyteshändelsen
       required:
-        - individ
         - uppgiftslamnandeTypId
         - kanaltypId
         - orsak
@@ -281,14 +325,6 @@ components:
           properties:
             inkomst:
               $ref: "#/components/schemas/PatchInkomst"
-
-    SokIndividResponse:
-      type: object
-      properties:
-        individ:
-          $ref: "#/components/schemas/IndividData"
-      required:
-        - individ
 
     IndividData:
       type: object
