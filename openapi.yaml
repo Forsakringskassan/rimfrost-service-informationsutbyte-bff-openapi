@@ -181,6 +181,43 @@ paths:
         "503":
           $ref: "#/components/responses/Error"
 
+  /individ/{individId}/inkomster/{inkomstId}/periodiseringar/{periodiseringId}:
+    parameters:
+      - $ref: "#/components/parameters/IndividId"
+      - $ref: "#/components/parameters/InkomstId"
+      - $ref: "#/components/parameters/PeriodiseringId"
+    patch:
+      tags: [InformationsutbyteBffController]
+      operationId: patchPeriodisering
+      summary: Uppdatera en periodisering
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchPeriodiseringRequest"
+      responses:
+        "200":
+          description: Periodisering uppdaterad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Periodisering"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
   /referensdata/idtyp:
     get:
       tags: [ReferensdataController]
@@ -311,43 +348,6 @@ paths:
         "503":
           $ref: "#/components/responses/Error"
 
-  /individ/{individId}/inkomster/{inkomstId}/periodiseringar/{periodiseringId}:
-    parameters:
-      - $ref: "#/components/parameters/IndividId"
-      - $ref: "#/components/parameters/InkomstId"
-      - $ref: "#/components/parameters/PeriodiseringId"
-    patch:
-      tags: [InformationsutbyteBffController]
-      operationId: patchPeriodisering
-      summary: Uppdatera en periodisering
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/PatchPeriodiseringRequest"
-      responses:
-        "200":
-          description: Periodisering uppdaterad OK
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Periodisering"
-        "400":
-          $ref: "#/components/responses/Error"
-        "401":
-          $ref: "#/components/responses/Error"
-        "403":
-          $ref: "#/components/responses/Error"
-        "404":
-          $ref: "#/components/responses/Error"
-        "500":
-          $ref: "#/components/responses/Error"
-        "502":
-          $ref: "#/components/responses/Error"
-        "503":
-          $ref: "#/components/responses/Error"
-
 components:
   securitySchemes:
     bearerAuth:
@@ -397,8 +397,9 @@ components:
       properties:
         typId:
           type: string
-          description: Typ av individidentifierare (t.ex. personnummer)
-          example: PERSONNUMMER
+          format: uuid
+          description: Id för typ av individidentifierare, hämtas från /referensdata/idtyp
+          example: "24d4b787-efca-498c-9ffb-4f198d22b066"
         varde:
           type: string
           description: Identifierarens värde (t.ex. personnumrets värde)
