@@ -1,3 +1,10 @@
+## 0.2.0 (2026-12-21)
+
+### Features
+
+-  Reference /referensdata/idtyp from Idtyp.typId and move referensdata paths to end ([c389e](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/c389ee30f429b79) Ulf Slunga)  
+-  Add referensdata list endpoints for 5 types ([84711](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/84711ac5c8515a3) Ulf Slunga)  
+
 ## 0.1.1 (2026-12-14)
 
 ### Bug Fixes
