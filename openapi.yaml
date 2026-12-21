@@ -181,6 +181,136 @@ paths:
         "503":
           $ref: "#/components/responses/Error"
 
+  /referensdata/idtyp:
+    get:
+      tags: [ReferensdataController]
+      operationId: getIdtyper
+      summary: Hämta idtyper
+      description: Hämtar samtliga idtyper.
+      responses:
+        "200":
+          description: Idtyper hämtade OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Referensdata"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /referensdata/yrkandestatus:
+    get:
+      tags: [ReferensdataController]
+      operationId: getYrkandestatusar
+      summary: Hämta yrkandestatus
+      description: Hämtar samtliga yrkandestatus.
+      responses:
+        "200":
+          description: Yrkandestatus hämtade OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Referensdata"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /referensdata/avsiktstyp:
+    get:
+      tags: [ReferensdataController]
+      operationId: getAvsiktstyper
+      summary: Hämta avsiktstyper
+      description: Hämtar samtliga avsiktstyper.
+      responses:
+        "200":
+          description: Avsiktstyper hämtade OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Referensdata"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /referensdata/kanaltyp:
+    get:
+      tags: [ReferensdataController]
+      operationId: getKanaltyper
+      summary: Hämta kanaltyper
+      description: Hämtar samtliga kanaltyper.
+      responses:
+        "200":
+          description: Kanaltyper hämtade OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Referensdata"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /referensdata/uppgiftlamnandetyp:
+    get:
+      tags: [ReferensdataController]
+      operationId: getUppgiftlamnandetyper
+      summary: Hämta uppgiftlämnandetyper
+      description: Hämtar samtliga uppgiftlämnandetyper.
+      responses:
+        "200":
+          description: Uppgiftlämnandetyper hämtade OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Referensdata"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
   /individ/{individId}/inkomster/{inkomstId}/periodiseringar/{periodiseringId}:
     parameters:
       - $ref: "#/components/parameters/IndividId"
@@ -626,6 +756,28 @@ components:
           type: number
           format: double
           description: Summa för perioden
+
+    Referensdata:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unikt ID för referensdata
+        kod:
+          type: string
+          description: Unikt värde som har en 1-till-1 relation till ID
+        namn:
+          type: string
+          description: Fullständigt namn för referensdata
+      required:
+        - id
+        - kod
+        - namn
+      example:
+        id: "24d4b787-efca-498c-9ffb-4f198d22b066"
+        kod: "ABC-123"
+        namn: "Testdata"
 
     ErrorResponse:
       type: object
