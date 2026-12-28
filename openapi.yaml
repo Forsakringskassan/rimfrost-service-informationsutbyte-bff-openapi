@@ -763,7 +763,6 @@ components:
       properties:
         id:
           type: string
-          format: uuid
           description: Unikt ID för referensdata
         kod:
           type: string
