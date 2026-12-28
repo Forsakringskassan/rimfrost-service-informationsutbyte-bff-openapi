@@ -1,3 +1,9 @@
+## 0.2.1 (2026-12-28)
+
+### Bug Fixes
+
+-  remove format uuid from Referensdata.id ([6f776](https://github.com/Forsakringskassan/rimfrost-service-informationsutbyte-bff-openapi/commit/6f776269dc20920) Ulf Slunga)  
+
 ## 0.2.0 (2026-12-21)
 
 ### Features
